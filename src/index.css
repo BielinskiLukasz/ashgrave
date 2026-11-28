@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Paleta: dark fantasy / popiol + zar */
+  --color-ash-950: #090a0c;
+  --color-ash-900: #0e1013;
+  --color-ash-850: #12151a;
+  --color-ash-800: #171b21;
+  --color-ash-700: #1f242c;
+  --color-ash-600: #2a313b;
+  --color-ash-500: #3a424e;
+
+  --color-ember-200: #ffe6c7;
+  --color-ember-300: #ffc98a;
+  --color-ember-400: #f5a35c;
+  --color-ember-500: #e07b32;
+  --color-ember-600: #b85c1e;
+
+  --color-blood-400: #c0453f;
+  --color-blood-500: #9c2f2b;
+
+  --color-moss-400: #7fa05a;
+  --color-frost-400: #6fa8b8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-ash-950 text-zinc-300 font-sans antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 15% -10%, rgba(224, 123, 50, 0.13), transparent 60%),
+      radial-gradient(900px 500px at 95% 0%, rgba(111, 168, 184, 0.08), transparent 55%),
+      radial-gradient(700px 700px at 50% 110%, rgba(156, 47, 43, 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ember-200;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    background: rgba(245, 163, 92, 0.3);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ember-400;
+  }
+
+  * {
+    scrollbar-color: var(--color-ash-600) transparent;
+  }
+}
+
+@utility panel {
+  @apply rounded-xl border border-ash-700/80 bg-ash-900/70 backdrop-blur-sm;
+}
+
+@utility tag {
+  @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase;
+}
